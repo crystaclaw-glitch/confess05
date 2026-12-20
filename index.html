@@ -150,7 +150,14 @@ html{overflow-x:hidden}body{touch-action:manipulation}
 </style><style>
 .room{width:100vw;margin-left:calc(50% - 50vw);margin-right:0}
 @media(min-width:700px){.lamp{left:24%;top:8%}}
-</style><style>.room.rdg::after{display:none}</style></head><body>
+</style><style>.room.rdg::after{display:none}</style><style>
+.card:hover .in{filter:none!important}
+.card:hover .f.fr{filter:brightness(1.1)}
+.lock .f.fr{filter:none!important;opacity:.85}
+.card .in,.f{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.f.bk{-webkit-transform:rotateY(180deg) translateZ(1px);transform:rotateY(180deg) translateZ(1px)}
+.f.fr{transform:translateZ(1px)}
+</style></head><body>
 <div class="bgi" id="bg"></div><canvas id="fx"></canvas><div id="light"></div><div id="tw"><div><div class="glitch">PLOT TWIST</div><p id="twt" class="typ c" style="max-width:520px;margin:18px auto;color:#fff"></p><button class="btn red" id="twb">LIHAT BUKTI BARU ▶</button></div></div><div class="toast" id="toast"></div>
 <main id="app"></main>
 <script>
@@ -280,7 +287,7 @@ function rs2(){rn.width=innerWidth;rn.height=innerHeight}rs2();addEventListener(
  if(mode=='rain'){while(D.length<140)D.push({x:Math.random()*rn.width,y:Math.random()*rn.height,l:10+Math.random()*18,v:14+Math.random()*10});rc.strokeStyle='rgba(180,200,230,.28)';rc.beginPath();D.forEach(d=>{rc.moveTo(d.x,d.y);rc.lineTo(d.x-3,d.y+d.l);d.y+=d.v;if(d.y>rn.height){d.y=-20;d.x=Math.random()*rn.width}});rc.stroke()}
  if(mode=='hearts'){if(D.length<45&&Math.random()<.2)D.push({x:Math.random()*rn.width,y:rn.height+30,s:14+Math.random()*26,v:.6+Math.random()*1.6,p:Math.random()*6});rc.textAlign='center';rc.globalAlpha=.8;D.forEach(d=>{d.y-=d.v;d.x+=Math.sin(d.y/40+d.p);rc.font=d.s+'px serif';rc.fillText('💗',d.x,d.y)});rc.globalAlpha=1;D=D.filter(d=>d.y>-40)}
  requestAnimationFrame(lp)})();
-setInterval(()=>{if(mode=='rain'&&Math.random()<.6){fl.animate({opacity:[0,.7,.1,.5,0]},{duration:700});snd('t')}},9000);
+setInterval(()=>{if(mode=='rain'&&Math.random()<.6){fl.animate({opacity:[0,.7,.1,.5,0]},{duration:700})}},9000);
 /* ===== v4 room ===== */
 const _bg=bg;bg=function(n,b){$('#bg').style.opacity='';_bg(n,b)};
 function cap(t){document.querySelector('.cap')?.remove();const d=document.createElement('div');d.className='cap';d.textContent=t;document.body.append(d);snd('c');setTimeout(()=>d.remove(),3700)}
