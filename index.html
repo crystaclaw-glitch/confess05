@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CASE FILE #1214 — The Missing Heart</title>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:ital,wght@0,700;1,500&family=Homemade+Apple&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d4aa55;--red:#c0303a;--ink:#e9dfc9;--bg:#0a0807;--rx:0deg;--ry:0deg}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:'Special Elite',monospace;overflow-x:hidden}
+body{background:radial-gradient(ellipse at 50% 0,#2a1c12 0,#0a0807 70%)}
+#fx{position:fixed;inset:0;z-index:1;pointer-events:none}
+#light{position:fixed;inset:0;z-index:6;pointer-events:none;background:radial-gradient(circle 300px at var(--mx,50%) var(--my,35%),transparent 0,rgba(0,0,0,.25) 55%,rgba(0,0,0,.8) 100%)}
+#app{position:relative;z-index:2;min-height:100%;padding:18px 14px 90px;max-width:980px;margin:auto;perspective:1100px}
+.stage{transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .15s ease-out;animation:in .7s}
+@keyframes in{from{opacity:0;transform:translateZ(-200px) rotateX(12deg)}}
+h1,h2{font-family:'Playfair Display',serif;color:var(--gold);letter-spacing:.04em}
+h1{font-size:clamp(30px,7vw,60px);text-shadow:0 0 30px #d4aa5555,0 6px 0 #000}
+h2{font-size:24px;margin-bottom:10px}
+.c{text-align:center}.sm{font-size:13px;opacity:.75}
+.btn{font-family:inherit;background:linear-gradient(#e2bd6a,#a47d2e);color:#1a1208;border:0;padding:13px 26px;font-size:16px;border-radius:4px;cursor:pointer;box-shadow:0 6px 0 #5c4416,0 14px 24px #000a;transition:.12s;margin:8px 4px;letter-spacing:.06em}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #5c4416}
+.btn.red{background:linear-gradient(#e0505a,#8e1b24);color:#fff;box-shadow:0 6px 0 #4c0b11,0 14px 24px #000a}
+.btn.ghost{background:#1b1510;color:var(--ink);box-shadow:0 6px 0 #000,0 0 0 1px #5a4a30 inset}
+.paper{background:#e8dcc0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");color:#2a1f12;padding:24px;border-radius:3px;box-shadow:0 30px 60px #000c,0 0 0 1px #0004 inset;position:relative}
+.stamp{position:absolute;right:14px;top:14px;border:3px solid var(--red);color:var(--red);padding:2px 10px;transform:rotate(12deg);font-size:18px;opacity:.85;letter-spacing:.15em}
+.typ{min-height:110px;line-height:1.7;font-size:16px;white-space:pre-wrap}
+.bgi{position:fixed;inset:0;z-index:0;background-size:cover;background-position:center;opacity:0;transition:opacity .8s}.bgi.on{opacity:.42}
+.th{width:100%;height:125px;object-fit:cover;border-radius:2px;filter:sepia(.35) contrast(1.05);box-shadow:0 6px 10px #0006}
+.bk img{width:100%;max-height:100px;object-fit:cover;border-radius:2px;margin-bottom:6px}
+/* envelope */
+.env{width:min(88vw,340px);height:230px;margin:12vh auto 24px;position:relative;transform-style:preserve-3d;cursor:pointer;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotateX(8deg) rotateY(-6deg)}}
+.env .b{position:absolute;inset:0;background:linear-gradient(#cdb98d,#a8935f);border-radius:4px;box-shadow:0 30px 50px #000c}
+.env .flap{position:absolute;left:0;right:0;top:0;height:125px;background:linear-gradient(#d8c598,#b9a470);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s;z-index:3}
+.env .seal{position:absolute;left:50%;top:92px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:radial-gradient(#e04b55,#7c1119);z-index:4;display:grid;place-items:center;box-shadow:0 4px 10px #000a;transition:.5s}
+.env .ltr{position:absolute;left:8%;right:8%;top:14px;bottom:14px;background:#f1e6cb;transition:transform 1s .5s;z-index:2}
+.env.open .flap{transform:rotateX(180deg);z-index:1}.env.open .seal{opacity:0;transform:scale(2)}.env.open .ltr{transform:translateY(-55%) translateZ(30px)}
+.sign{font-family:'Homemade Apple',cursive;font-size:26px;color:#1d3d8a;min-height:44px;border-bottom:1px solid #2a1f12;margin:14px 0}
+/* grids & cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{height:250px;perspective:900px;cursor:pointer}
+.card .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card.flip .in{transform:rotateY(180deg)}
+.card:hover .in{filter:brightness(1.1)}
+.f{position:absolute;inset:0;backface-visibility:hidden;border-radius:4px;padding:12px;box-shadow:0 14px 30px #000a;overflow:auto}
+.f.fr{background:#e8dcc0;color:#2a1f12;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+.f.fr .ic{font-size:44px;filter:drop-shadow(0 6px 4px #0006)}
+.f.bk{background:#14100c;border:1px solid var(--gold);transform:rotateY(180deg);font-size:12.5px;line-height:1.5}
+.f.bk b{color:var(--gold)}
+.lock .f.fr{background:#1b1612;color:#6b5d44;filter:grayscale(1)}
+.tag{font-size:11px;background:#2a1f12;color:#e8dcc0;padding:2px 6px;border-radius:2px}
+/* suspects */
+.sus{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:700px){.sus{grid-template-columns:repeat(4,1fr)}}
+.sc{background:#e8dcc0;color:#2a1f12;padding:8px 8px 12px;border-radius:3px;cursor:pointer;box-shadow:0 14px 30px #000a;transform:rotate(var(--r,0deg));transition:.25s;position:relative}
+.sc:nth-child(odd){--r:-1.5deg}.sc:nth-child(even){--r:1.5deg}
+.sc:hover,.sc.sel{transform:translateY(-8px) rotate(0) scale(1.04) translateZ(40px);z-index:3}
+.sc.sel{outline:3px solid var(--red)}
+.ph{width:100%;aspect-ratio:336/420;background:url(assets/suspects.jpg) no-repeat;background-size:400% auto;background-color:#444;filter:sepia(.5) contrast(1.1);border:1px solid #0006}
+.sc h3{font-size:15px;margin-top:6px;letter-spacing:.05em}.sc p{font-size:11.5px;line-height:1.4;margin-top:3px}
+.sc .pin{position:absolute;top:-8px;left:50%;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7a7a,#8c1010);box-shadow:0 4px 5px #000a}
+/* chat */
+.log{background:#0e0b09;border:1px solid #3a2f1d;border-radius:4px;padding:12px;min-height:150px;max-height:42vh;overflow:auto;margin:12px 0}
+.q{color:var(--gold);margin:8px 0 2px}.a{margin:0 0 12px 14px;padding-left:10px;border-left:2px solid var(--red);line-height:1.6;font-size:14.5px}
+.qb{display:block;width:100%;text-align:left;font-family:inherit;background:#1b1510;color:var(--ink);border:1px solid #4a3b22;padding:10px 12px;margin:6px 0;border-radius:3px;cursor:pointer;font-size:14px}
+.qb:hover{border-color:var(--gold)}.qb.done{opacity:.4}.qb.new{border-color:var(--red);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 14px var(--red)}}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;background:#0d0a08ee;border-top:1px solid #4a3b22;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;font-family:inherit;background:none;border:0;color:#9b8a68;padding:14px 4px;font-size:13px;cursor:pointer}
+nav button.on{color:var(--gold);box-shadow:0 -3px 0 var(--gold) inset}
+/* twist overlay */
+#tw{position:fixed;inset:0;z-index:20;background:#000e;display:none;place-items:center;text-align:center;padding:24px}
+#tw.on{display:grid;animation:flash .6s}
+@keyframes flash{0%,40%{background:#c0303a}}
+.glitch{font-family:'Playfair Display';font-size:clamp(36px,10vw,80px);color:#fff;text-shadow:3px 0 #f0f,-3px 0 #0ff;animation:gl .3s infinite alternate}
+@keyframes gl{to{text-shadow:-4px 0 #f0f,4px 0 #0ff;transform:translateX(2px)}}
+/* locket */
+.lk{width:170px;height:170px;margin:20px auto;position:relative;transform-style:preserve-3d;animation:float 4s infinite}
+.lk i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 30%,#f5dc8f,#9a7424);box-shadow:0 20px 40px #000c;display:grid;place-items:center;font-size:64px;font-style:normal;backface-visibility:hidden}
+.lk .l{transform-origin:left;transition:transform 1.5s;z-index:2}.lk .in2{background:#f1e6cb;font-size:15px;color:#7c1119;font-family:'Homemade Apple';text-align:center;line-height:1.3}
+.lk.open .l{transform:rotateY(-160deg)}
+.hint{font-size:12.5px;color:#b9a574;margin-top:10px;font-style:italic}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--gold);color:#1a1208;padding:10px 18px;border-radius:30px;z-index:30;display:none}
+</style><style>
+#cu{position:fixed;inset:0;background:#000;z-index:40;display:none;pointer-events:none}
+#flash{position:fixed;inset:0;background:#fff;z-index:41;opacity:0;pointer-events:none}
+#vg{position:fixed;inset:0;z-index:7;pointer-events:none;box-shadow:inset 0 0 160px 40px #c0303a;opacity:0}#vg.on{animation:vgp 1.6s}
+@keyframes vgp{30%,70%{opacity:.9}}
+body::after{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .5s steps(5) infinite}
+@keyframes gr{20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-2%,3%)}80%{transform:translate(4%,1%)}}
+#light{animation:fl 5s infinite}@keyframes fl{47%,53%,100%{opacity:1}48%{opacity:.65}50%{opacity:.9}52%{opacity:.7}}
+.bgi{animation:kb 30s ease-in-out infinite alternate}@keyframes kb{to{transform:scale(1.15) translate(-2%,1%)}}
+.stage{animation:in2 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in2{from{opacity:0;filter:blur(14px);transform:translateZ(-500px) rotateX(20deg) scale(1.1)}}
+.ttl{display:flex;flex-wrap:wrap;justify-content:center;perspective:600px}
+.ttl span{display:inline-block;opacity:0;animation:drop 1s cubic-bezier(.2,1.4,.3,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-140px) rotateX(-90deg) scale(2.2);filter:blur(10px)}to{opacity:1}}
+.grid>*,.sus>*,.qb{animation:toss .9s cubic-bezier(.2,1.2,.3,1) backwards;animation-delay:var(--d,0ms)}
+@keyframes toss{from{opacity:0;transform:translateY(-180px) rotateX(80deg) rotate(14deg) scale(1.4)}}
+.sc{transform:perspective(700px) rotate(var(--r,0deg)) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg))}
+.sc:hover,.sc.sel{transform:perspective(700px) translateY(-8px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg)) scale(1.05)}
+.ph{animation:dev 2.4s both}@keyframes dev{from{filter:brightness(3) blur(8px) sepia(1)}}
+.sk{animation:sk .5s}@keyframes sk{20%{transform:translate(-14px,6px) rotate(-1deg)}40%{transform:translate(12px,-8px)}60%{transform:translate(-8px,4px)}80%{transform:translate(6px,-3px)}}
+.sb{position:fixed;left:50%;top:42%;z-index:45;font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(34px,10vw,90px);color:var(--red);border:8px solid var(--red);padding:6px 26px;background:#000a;pointer-events:none;white-space:nowrap;animation:slam 1.8s both}
+@keyframes slam{0%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(4)}12%,80%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(1.1)}}
+.final{font-size:34px!important;text-shadow:0 0 25px #c0303a;animation:beat 1s infinite}@keyframes beat{50%{transform:scale(1.08)}}
+.lk{filter:drop-shadow(0 0 28px #d4aa55aa)}
+#mt{position:fixed;top:10px;right:10px;z-index:60;background:#0008;border:1px solid #5a4a30;color:var(--ink);border-radius:50%;width:38px;height:38px;cursor:pointer}
+</style><style>
+.room{position:relative;min-height:88vh;margin:0 -14px;overflow:hidden;transition:filter .6s}
+.room.off{filter:brightness(.35)}
+.room.rdg::after{content:"";position:absolute;inset:0;background:#000b;z-index:4;animation:in2 .8s}
+.pool{position:absolute;inset:0;background:radial-gradient(ellipse 55% 45% at 50% 66%,#ffcb6b55,transparent 70%);animation:fl 4s infinite;transition:opacity .5s}
+.room.off .pool{opacity:0}
+.dsk{position:absolute;left:-15%;right:-15%;bottom:0;height:48%;background:repeating-linear-gradient(90deg,#0003 0 2px,transparent 2px 38px),linear-gradient(#4a2d16,#190e06);transform:perspective(500px) rotateX(48deg);transform-origin:bottom;border-top:3px solid #6b4423;box-shadow:0 -30px 60px #000a}
+.lamp{position:absolute;left:6%;top:10%;cursor:pointer;z-index:3;filter:drop-shadow(0 0 34px #ffb54a);transition:.4s}
+.room.off .lamp{filter:none}
+.lamp i{display:block;width:86px;height:54px;background:linear-gradient(#f4ab4a,#b6671a);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.lamp b{display:block;width:8px;height:96px;background:#6b4c1f;margin:0 auto;box-shadow:0 0 0 1px #0006}
+.prop{position:absolute;font-size:46px;cursor:pointer;z-index:3;filter:drop-shadow(0 12px 8px #000b);transition:transform .2s}
+.prop:hover{transform:translateY(-8px) rotate(-8deg) scale(1.18)}
+.steam{position:absolute;left:50%;top:-4px;width:7px;height:22px;background:#fffc;filter:blur(5px);border-radius:50%;animation:st 2.4s infinite}
+@keyframes st{from{opacity:.7;transform:translate(0,0)}to{opacity:0;transform:translate(10px,-50px) scale(2.2)}}
+.lt{position:absolute;left:50%;top:55%;width:170px;max-height:106px;overflow:hidden;transform:translateX(-50%) rotate(-5deg);transition:all 1.1s cubic-bezier(.2,.8,.2,1);z-index:5;cursor:pointer;perspective:900px;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 18px 14px #000b)}
+@keyframes bob{50%{transform:translateX(-50%) rotate(-5deg) translateY(-9px)}}
+.lt.rd{top:3vh;width:min(92vw,440px);max-height:1400px;overflow:visible;transform:translateX(-50%) rotate(0);cursor:default;animation:none}
+.lt .pp{background:#e8dcc0;color:#2a1f12;padding:14px 20px 20px;border-radius:2px}
+.cv{position:absolute;left:0;right:0;top:0;height:106px;background:linear-gradient(#dccaa0,#c1ad80);border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;z-index:2;transition:opacity .7s;color:#6b1a22;letter-spacing:.2em}
+.cv span{font-size:34px;filter:drop-shadow(0 4px 4px #0008)}
+.lt.rd .cv{opacity:0;pointer-events:none}
+.fd{transform-origin:top;transform:rotateX(-90deg);opacity:0;transition:transform .9s cubic-bezier(.2,.9,.3,1),opacity .5s;padding:8px 0;border-bottom:1px dashed #0003}
+.fd.o{transform:none;opacity:1}.fd .typ{min-height:0;font-size:15.5px;line-height:1.75}
+.cap{position:fixed;left:50%;bottom:16%;transform:translateX(-50%);max-width:88vw;z-index:30;background:#000d;border:1px solid var(--gold);padding:10px 16px;font-style:italic;text-align:center;font-size:14px;animation:cp 3.6s both;pointer-events:none}
+@keyframes cp{0%,100%{opacity:0}10%,85%{opacity:1}}
+</style><style>
+/* ===== v5 responsive ===== */
+html{overflow-x:hidden}body{touch-action:manipulation}
+#light{background:radial-gradient(circle max(260px,32vmax) at var(--mx,50%) var(--my,35%),transparent 0,rgba(0,0,0,.18) 55%,rgba(0,0,0,.62) 100%)}
+.room{min-height:max(88vh,660px);min-height:max(88dvh,660px)}
+.sb{font-size:clamp(26px,8vw,90px);padding:4px 18px;border-width:6px}
+#mt{top:calc(10px + env(safe-area-inset-top))}
+.grid{grid-template-columns:repeat(2,1fr)}.card{height:290px}
+@media(min-width:700px){
+.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.card{height:300px}.f.bk{font-size:14px}
+.sc h3{font-size:17px}.sc p{font-size:13px}.qb{font-size:15.5px}.typ{font-size:17px}.log{max-height:48vh}
+#app{padding-top:34px}.lt.rd{width:520px}.fd .typ{font-size:17px}.lamp i{width:110px;height:68px}.lamp b{height:120px}.prop{font-size:56px}}
+@media(max-width:700px){body::after{animation:none;opacity:.05}.btn{padding:14px 22px}.paper{padding:18px}.lamp i{width:70px;height:44px}.prop{font-size:40px}.cap{bottom:20%}}
+@media(max-height:520px){.env{margin-top:2vh}.room{min-height:560px}}
+@media(prefers-reduced-motion:reduce){body::after,.bgi{animation:none}}
+</style><style>
+.room{width:100vw;margin-left:calc(50% - 50vw);margin-right:0}
+@media(min-width:700px){.lamp{left:24%;top:8%}}
+</style><style>.room.rdg::after{display:none}</style></head><body>
+<div class="bgi" id="bg"></div><canvas id="fx"></canvas><div id="light"></div><div id="tw"><div><div class="glitch">PLOT TWIST</div><p id="twt" class="typ c" style="max-width:520px;margin:18px auto;color:#fff"></p><button class="btn red" id="twb">LIHAT BUKTI BARU ▶</button></div></div><div class="toast" id="toast"></div>
+<main id="app"></main>
+<script>
+/* ============ EDIT DI SINI ============ */
+const CFG={
+  player:"Detective",                       // nama penerima (dipanggil di cerita)
+  culpritReal:"Nama Kamu",                  // nama asli si pelaku (terungkap di akhir)
+  culpritLink:"https://instagram.com/username_kamu", // link akun kamu
+  chatUrl:"https://wa.me/628xxxxxxxxxx?text={MSG}",  // {MSG} otomatis terisi. Kalau pakai IG/Telegram, isi link DM biasa; teks otomatis ke-copy
+  yes:"Yes, I will 💗", no:"I'm sorry, I can't"
+};
+/* ======================================= */
+const $=s=>document.querySelector(s),app=$('#app');
+const st={ev:new Set(),n:{},log:[[],[],[],[]],twist:false,tab:'ev',sus:0,tries:0};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function tw(el,t,sp=16){return new Promise(r=>{let i=0,sk=0;el.onclick=()=>sk=1;(function n(){if(sk||i>=t.length){el.textContent=t;r();return}el.textContent=t.slice(0,++i);setTimeout(n,sp)})()})}
+function scene(h){app.innerHTML='<div class="stage">'+h+'</div>';scrollTo(0,0)}
+function bg(n,b){const e=$('#bg');if(!n){e.classList.remove('on');return}e.style.backgroundImage='url(assets/'+n+'.jpg)';e.style.filter='saturate(.75) brightness(.9) blur('+(b||0)+'px)';e.classList.add('on')}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+/* ---------- DATA ---------- */
+const S=[
+{a:"THE CIPHER",r:"Archivist · Perpustakaan Manor",m:"Terobsesi sama ukiran kode di locket. Pendiam, terlalu teliti."},
+{a:"BARON NOIR",r:"Bangsawan · Penjudi",m:"Utang 20 juta ke orang berbahaya. Butuh uang cepat."},
+{a:"DR. VELVET",r:"Dokter Keluarga",m:"Pegang kunci cadangan ruang kerja. Hubungannya dingin sama pemilik manor."},
+{a:"MR. ASH",r:"Tukang Kebun · Saksi Pertama",m:"Yang pertama nemuin brankas kebuka & lapor. Super kooperatif."}];
+const E=[
+{i:"⚡",t:"Blackout Log",d:"<b>Listrik padam 21:40–21:43.</b> Penyebab: tuas breaker di ruang bawah tanah ditarik. Ruang bawah tanah <b>cuma bisa dicapai lewat pintu taman timur</b>."},
+{i:"🔐",t:"Safe Report",d:"Brankas terbuka <b>21:41</b> dengan kode benar (4 digit). Nggak ada paksaan. Pelaku ada di ruang kerja <b>saat gelap</b>... tapi tuas breaker di bawah tanah juga ditarik jam 21:40. Gimana bisa?"},
+{i:"📚",t:"Scanner Library",d:"<b>The Cipher</b> masuk 21:02, keluar 21:51. Pintu nggak kebuka di antaranya. Jendela library <b>dicat mati sejak 1923</b>, debu utuh."},
+{i:"🧤",t:"Sarung Tangan",d:"Di mantel <b>Baron Noir</b>: sarung tangan hitam berdebu perak — sama dengan pelitur kandelabra ruang kerja. Plus surat tagihan utang. <i>Terlalu rapi?</i>"},
+{i:"📷",t:"CCTV 21:36",d:"<b>Pintu taman timur, 21:36.</b> Sosok bermantel panjang bawa kaleng lilin & benang menuju ruang bawah tanah. Wajah terpotong. <b>Breaker diberi timer lilin!</b> Lampu padam sendiri 21:40, pelaku udah di ruang kerja.",lk:1},
+{i:"🗺️",t:"Denah Manor",d:"Jendela koridor menghadap <b>halaman utara</b>. Taman timur dipisah <b>tembok bata penuh</b> — dari sana <b>mustahil</b> melihat koridor sama sekali.",lk:1},
+{i:"📰",t:"Kliping Arsip",img:"news",d:"Arsip The Cipher: <i>'Gadis Mengaku Bisa Lihat Masa Depan'</i>. Ia meramal locket akan hilang, tapi <b>yang dicuri sebenarnya bukan perak — seseorang akan kehilangan hatinya.</b> Dongeng? Atau petunjuk?"},
+{i:"👩",t:"Saksi: Elise",img:"maid",lk:1,d:"<b>Elise, pelayan:</b> 'Baron Noir makan bareng saya sampai 21:38, nggak pernah ninggalin meja. Tadi saya lihat Mr. Ash buru-buru ke pintu timur sambil bawa kaleng kecil.'"},
+{i:"🗂️",t:"Berkas Forensik",img:"fbi",lk:1,d:"Sidik di brankas: bekas <b>sarung tangan kulit kasar</b> dengan serpihan <b>tanah & serbuk cengkeh</b>. Bukan kain, bukan sarung tangan perak Baron Noir."}];
+const Q=[
+[["Kamu di mana jam 21:40?","Perpustakaan. Scanner pintu nggak pernah bohong, Detective. Aku lagi katalog buku besar 1887."],["Kenapa kamu peduli sama locketnya?","Ukirannya sandi. Indah. Belum terpecahkan. Tapi aku nggak akan mencuri sesuatu yang bisa kupecahkan."],["Ada yang aneh malam ini?","Baron Noir lewat jam 21:20 sambil bersiul. Dan Mr. Ash... tumben ramah banget nawarin teh ke semua orang. Tukang kebun nggak biasanya begitu."],["Bisa kabur dari library tanpa ketahuan?","Jendelanya dicat mati sejak 1923. Cek sendiri debunya. Aku di sini, utuh."]],
+[["Soal sarung tangan itu?","Aku nge-polish perak kalau gugup. Utang bikin tanganku gatal, ya. Tapi mencuri? Aku lebih suka menghabiskannya di meja judi."],["Jam 21:40 kamu di mana?","Ruang makan bareng pelayan Elise sampai lampu padam, terus aku nyasar ke koridor. Aku cuma nyentuh dinding. Gelap total."],["Soal utang 20 juta?","Motif? Jelas. Dan justru itu yang bikin ini terlalu nyaman. Seseorang MAU aku kelihatan bersalah."],["Elise ngonfirmasi alibimu?","Sup baru habis jam 21:38. Jam 21:36 aku masih ketawa sama Elise. Sosok CCTV itu bukan aku. Lihat tinggi badannya."]],
+[["Kamu pegang kunci ruang kerja?","Iya, tapi kunci gantung di pengait dekat pintu taman. Siapa pun yang lewat tiap hari bisa menyalinnya. Tanya siapa yang sering lewat situ."],["Jam 21:40 kamu di mana?","Telepon sama RS St. Aurelia 21:30–21:46. Call log-nya ada, cek."],["Pendapatmu soal pelaku?","Pelaku tahu kode brankas. Kodenya tanggal seseorang bertemu orang yang penting buat dia. Pencuri yang sentimental — jenis paling berbahaya."],["Siapa yang dekat pengait kunci?","Siapa pun yang menyalinnya bau cengkeh dan tanah basah. Aku cium itu hari Selasa lalu."]],
+[["Kamu di mana?","Ngerokok di taman timur sejak 21:30. Jam 21:40 aku LIHAT Baron Noir lewat jendela koridor, pegang lentera. Aku lari masuk dan brankasnya udah kebuka."],["Kenapa kamu yang pertama nemu?","Denger listrik mati, ya aku jalanin tugas. Salah ya jadi orang berguna?"],["Ceritain lagi apa yang kamu lihat","Mantel gelap, ada kilau perak di tangannya. Pasti Noir. Aku berani sumpah demi sekopku."],["Jendela koridor itu menghadap utara. Taman timur dipisah tembok bata. Kamu lihat dari mana?","...Mungkin aku salah lihat. Penting banget ya? ...Kamu kenapa senyum-senyum gitu, Detective?"]]];
+const WRONG=["Alibi Cipher tersegel: scanner + jendela mati. Cek lagi Evidence #3.","Terlalu gampang — dan itu mencurigakan. Debu perak itu pelitur, bukan bukti. Alibinya dikonfirmasi pelayan. Seseorang menjebaknya.","Call log 21:30–21:46 ke RS. Dia nggak mungkin di ruang kerja. Kunci memang bisa disalin siapa saja."];
+/* ---------- FLOW ---------- */
+function intro(){bg('holmes');
+ scene(`<div class="c"><p class="sm">CASE FILE #1214 · TOP SECRET</p><h1>THE MISSING HEART</h1><div class="env" id="env"><div class="b"></div><div class="ltr"></div><div class="flap"></div><div class="seal">🔍</div></div><p class="hint">ketuk amplopnya… ada surat buat kamu</p></div>`);
+ $('#env').onclick=async()=>{$('#env').classList.add('open');await wait(1700);letter()}}
+function letter(){bg('letter',3);
+ scene(`<div class="paper" style="margin-top:6vh"><span class="stamp">CONFIDENTIAL</span><h2 style="color:#6b1a22">Kepada Yth. ${CFG.player},</h2><div class="typ" id="t"></div><div class="sign" id="sg"></div><div class="c"><button class="btn" id="go" style="display:none">TANDA TANGANI & TERIMA KASUS</button></div></div>`);
+ tw($('#t'),`Telah terjadi pencurian di Velvet Hollow Manor. "The Heart of Lumière" — sebuah locket perak — hilang dari brankas saat listrik padam tiga menit.\n\nEmpat orang ada di tempat. Satu di antaranya berbohong. Hanya kamu detektif yang kami percaya.\n\nSelidiki bukti, interogasi tersangka, dan tunjuk pelakunya. Jangan salah. Si pelaku... cukup berbahaya buat hatimu.`,22).then(()=>{$('#go').style.display='inline-block'});
+ $('#go').onclick=async()=>{const s=$('#sg');for(const c of CFG.player){s.textContent+=c;await wait(90)}await wait(600);brief()}}
+function brief(){bg('briefing');
+ scene(`<div class="paper" style="margin-top:4vh"><span class="stamp">CASE OPEN</span><h2 style="color:#6b1a22">BRIEFING · 21 Desember, 21:40</h2><div class="typ" id="t"></div><div class="c"><button class="btn" id="go" style="display:none">BUKA PAPAN KASUS ▶</button></div></div>`);
+ tw($('#t'),`TKP: Ruang kerja, lantai 2.\nWaktu: Listrik mati 21:40–21:43. Brankas kebuka 21:41, kode benar, tanpa paksaan.\nKorban: Locket "Heart of Lumière".\n\nTERSANGKA (nama samaran):\n  • THE CIPHER — Archivist\n  • BARON NOIR — Bangsawan\n  • DR. VELVET — Dokter\n  • MR. ASH — Tukang kebun\n\nTugasmu: cari bukti 🔎, interogasi 🎤, lalu tunjuk pelakunya ⚖️. Salah tuduh = pelaku bebas.`,14).then(()=>$('#go').style.display='inline-block');
+ $('#go').onclick=()=>board('ev')}
+function board(t){st.tab=t||st.tab;bg({ev:'desk',su:'dossier',in:'fbi',ac:'wanted'}[st.tab]);
+ const tabs=[['ev','🔎 Bukti'],['su','🕵️ Tersangka'],['in','🎤 Interogasi'],['ac','⚖️ Tuduh']];
+ let h='';
+ if(st.tab=='ev')h=`<h2>Evidence Board</h2><p class="sm">Ketuk kartu untuk membalik & membaca. ${st.twist?'':'🔒 = terkunci sampai ada perkembangan kasus.'}</p><br><div class="grid">${E.map((e,i)=>{const L=e.lk&&!st.twist;return `<div class="card ${L?'lock':''} ${st.ev.has(i)?'flip':''}" data-i="${i}"><div class="in"><div class="f fr">${L?'<div class="ic">🔒</div>':e.img?'<img class="th" src="assets/'+e.img+'.jpg">':'<div class="ic">'+e.i+'</div>'}<b>#${i+1} ${L?'TERKUNCI':e.t}</b><span class="tag">${L?'???':'BUKTI'}</span></div><div class="f bk">${e.img?'<img src="assets/'+e.img+'.jpg">':''}<b>${e.t}</b><br>${e.d}</div></div></div>`}).join('')}</div>`;
+ if(st.tab=='su')h=`<h2>Dossier Tersangka</h2><br>${susGrid(0)}<p class="hint">Semua pakai nama samaran. Satu dari mereka berbohong.</p>`;
+ if(st.tab=='in'){const s=st.sus;h=`<h2>Ruang Interogasi</h2><div class="sus" style="grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0">${S.map((x,i)=>`<div class="sc ${i==s?'sel':''}" data-s="${i}" style="padding:4px"><div class="ph" style="background-position:${i*33.333}% 0"></div></div>`).join('')}</div><h2 style="font-size:19px">${S[s].a}</h2><div class="log" id="lg">${st.log[s].map(l=>`<div class="q">▶ ${l[0]}</div><div class="a">${l[1]}</div>`).join('')||'<span class="sm">Pilih pertanyaan…</span>'}</div>${Q[s].map((q,i)=>(i==3&&!st.twist)?'':`<button class="qb ${st.n[s+'-'+i]?'done':''} ${i==3?'new':''}" data-q="${i}">${i==3?'🔥 ':''}${q[0]}</button>`).join('')}`}
+ if(st.tab=='ac')h=`<h2>Saatnya Menuduh</h2><p class="sm">Pilih satu. Pikir baik-baik.</p><br>${susGrid(1)}<div class="c"><button class="btn red" id="acc">⚖️ I ACCUSE!</button><p class="hint" id="fb"></p></div>`;
+ scene(h);app.insertAdjacentHTML('beforeend',`<nav>${tabs.map(t=>`<button class="${t[0]==st.tab?'on':''}" data-t="${t[0]}">${t[1]}</button>`).join('')}</nav>`);
+ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>board(b.dataset.t));
+ document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{const i=+c.dataset.i;if(E[i].lk&&!st.twist)return toast('🔒 Belum terbuka — interogasi dulu');c.classList.toggle('flip');st.ev.add(i)});
+ document.querySelectorAll('.sc').forEach(c=>c.onclick=()=>{st.sus=+c.dataset.s;if(st.tab=='su'){st.tab='in'}board()});
+ document.querySelectorAll('.qb').forEach(b=>b.onclick=()=>ask(+b.dataset.q));
+ const ac=$('#acc');if(ac)ac.onclick=accuse}
+function susGrid(m){return `<div class="sus">${S.map((s,i)=>`<div class="sc ${m&&i==st.sus?'sel':''}" data-s="${i}"><span class="pin"></span><div class="ph" style="background-position:${i*33.333}% 0"></div><h3>${s.a}</h3><p>${s.r}</p><p><b>Motif:</b> ${s.m}</p></div>`).join('')}</div>`}
+async function ask(i){const s=st.sus,k=s+'-'+i;if(st.n[k])return;st.n[k]=1;const q=Q[s][i];st.log[s].push(q);
+ const lg=$('#lg');lg.innerHTML=st.log[s].map(l=>`<div class="q">▶ ${l[0]}</div><div class="a">${l[1]}</div>`).join('');
+ const last=lg.querySelector('.a:last-child');const full=q[1];await tw(last,full,14);lg.scrollTop=1e9;
+ document.querySelector(`[data-q="${i}"]`)?.classList.add('done');
+ const tot=Object.keys(st.n).length,all=[0,1,2,3].every(x=>Object.keys(st.n).some(y=>y.startsWith(x+'-')));
+ if(!st.twist&&tot>=7&&all){await wait(900);twist()}}
+async function twist(){st.twist=true;const o=$('#tw');o.classList.add('on');
+ await tw($('#twt'),`Breaking: Pelayan Elise baru saja mengonfirmasi alibi Baron Noir. Dan tim forensik nemu sesuatu di ruang bawah tanah — lilin timer. Pemadaman TIDAK dilakukan orang yang ada di sana jam 21:40. Pelakunya sudah merencanakan ini dari lama… dan dia mungkin ada di sebelahmu.`,24);
+ $('#twb').onclick=()=>{o.classList.remove('on');st.tab='ev';board()}}
+async function accuse(){const s=st.sus,fb=$('#fb');
+ if(s==3){if(!st.twist){fb.textContent="Chief: 'Tuduhan tanpa bukti kuat akan ditolak pengadilan. Interogasi semua tersangka dulu, Detective.'";return}ending();return}
+ st.tries++;fb.textContent="❌ "+WRONG[s]+(st.tries>1?" · Hint: siapa yang ceritanya TIDAK MUNGKIN dilihat dari tempat dia bilang? (Bukti #6)":"")}
+/* ---------- ENDING ---------- */
+async function beat(h,btn="LANJUT ▶",txt){return new Promise(r=>{scene(`<div class="c" style="margin-top:14vh">${h}<div class="typ" id="t" style="max-width:520px;margin:20px auto;min-height:90px"></div><button class="btn" id="n" style="display:none">${btn}</button></div>`);tw($('#t'),txt,26).then(()=>{$('#n').style.display='inline-block'});$('#n').onclick=r})}
+async function ending(){
+ document.querySelector('nav')?.remove();
+ bg('wanted');await beat('<h1 style="color:#c0303a">⚖️ VERDICT</h1>','LANJUT ▶',`Benar. Pelakunya adalah MR. ASH.\n\nBukan cuma karena dia berbohong soal jendela. Tapi karena dia yang paling ingin kamu menemukan kebenarannya… dan ingin kamu ada di sini.`);
+ bg('desk');await beat('<div class="lk" id="lk"><i class="l">💛</i><i class="in2">for<br>you</i></div>','BUKA LOCKET ▶',`Satu twist lagi, ${CFG.player}.\n\n"Heart of Lumière" tidak pernah dicuri. Dia ada padamu dari awal. Kasus ini cuma cara paling dramatis yang bisa dipikirin pelaku buat bilang sesuatu.`);
+ bg('missing');await beat('<h1>🗝️</h1>','LANJUT ▶',`Yang sebenarnya dicuri malam itu bukan perak. Tapi perhatianmu.\n\nDan pelaku masih mau mencuri satu hal lagi.`);
+ bg('holmes');scene(`<div class="c" style="margin-top:8vh"><h1 style="font-size:clamp(28px,7vw,52px)">Jadi, ${CFG.player}…</h1><div class="typ" id="t" style="max-width:520px;margin:20px auto;font-size:24px;color:var(--gold);min-height:80px"></div><div id="rv" style="display:none"><div class="paper" style="max-width:360px;margin:0 auto;text-align:left"><span class="stamp">UNMASKED</span><p class="sm">Alias: MR. ASH</p><h2 style="color:#6b1a22;margin:6px 0">${CFG.culpritReal}</h2><a class="btn" href="${CFG.culpritLink}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;font-size:14px">🔗 LIHAT AKUN PELAKU</a></div><p class="hint" style="margin:22px 0 6px">Jawab di roomchat — pesan otomatis terisi:</p><button class="btn red" data-m="${CFG.yes}">${CFG.yes}</button><button class="btn ghost" data-m="${CFG.no}">${CFG.no}</button></div></div>`);
+ await tw($('#t'),`Mau jadi pacarku? 💌`,70);await wait(900);$('#rv').style.display='block';
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=async()=>{const m=b.dataset.m;try{await navigator.clipboard.writeText(m)}catch(e){}toast('Pesan dicopy ✔ membuka chat…');setTimeout(()=>location.href=CFG.chatUrl.replace('{MSG}',encodeURIComponent(m)),700)})}
+/* ---------- FX ---------- */
+const cv=$('#fx'),cx=cv.getContext('2d');let P=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+for(let i=0;i<70;i++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.4,v:Math.random()*.3+.1,d:Math.random()*6});
+(function loop(t){cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.y-=p.v;p.x+=Math.sin(t/2000+p.d)*.3;if(p.y<-5){p.y=cv.height+5;p.x=Math.random()*cv.width}cx.fillStyle='rgba(255,220,150,'+(.15+p.r/6)+')';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()});requestAnimationFrame(loop)})(0);
+function mv(x,y){const r=document.documentElement.style;r.setProperty('--mx',x+'px');r.setProperty('--my',y+'px');r.setProperty('--ry',((x/innerWidth-.5)*7)+'deg');r.setProperty('--rx',(-(y/innerHeight-.5)*5)+'deg')}
+addEventListener('pointermove',e=>mv(e.clientX,e.clientY));
+addEventListener('deviceorientation',e=>{if(e.gamma!=null){document.documentElement.style.setProperty('--ry',(e.gamma/6)+'deg');document.documentElement.style.setProperty('--rx',((e.beta-45)/-10)+'deg')}});
+/* ===== v3 cinematic ===== */
+const cu=document.createElement('div');cu.id='cu';const fl=document.createElement('div');fl.id='flash';const vg=document.createElement('div');vg.id='vg';const mt=document.createElement('button');mt.id='mt';mt.textContent='🔊';
+document.body.append(cu,fl,vg,mt);
+let mute=false,AC,sc=0,mode='rain',D=[];mt.onclick=()=>{mute=!mute;mt.textContent=mute?'🔇':'🔊'};
+function snd(t){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.connect(g);g.connect(AC.destination);
+const p={k:[900,.03,'square',.02],s:[90,.5,'sine',.5],h:[55,.18,'sine',.45],t:[45,1.5,'sawtooth',.12],c:[620,.5,'triangle',.12]}[t];
+o.type=p[2];o.frequency.setValueAtTime(p[0],n);if(t=='s'||t=='t')o.frequency.exponentialRampToValueAtTime(20,n+p[1]);g.gain.setValueAtTime(p[3],n);g.gain.exponentialRampToValueAtTime(.001,n+p[1]);o.start(n);o.stop(n+p[1])}catch(e){}}
+function setMode(m){mode=m;D=[]}
+function tw(el,t,sp=16){return new Promise(r=>{let i=0,sk=0;el.onclick=()=>sk=1;
+ if(t.startsWith('Mau jadi pacarku')){setMode('hearts');el.classList.add('final')}
+ if(t.includes('tidak pernah dicuri'))setTimeout(()=>{$('#lk')?.classList.add('open');snd('c')},1200);
+ (function n(){if(sk||i>=t.length){el.textContent=t;r();return}el.textContent=t.slice(0,++i);if(i%2==0&&t[i-1]!=' ')snd('k');setTimeout(n,sp)})()})}
+function scene(h){const inB=!!app.querySelector('nav');app.innerHTML='<div class="stage">'+h+'</div>';scrollTo(0,0);
+ document.querySelectorAll('.card,.sc,.qb').forEach((e,i)=>e.style.setProperty('--d',i*80+'ms'));
+ if(inB){cu.style.display='block';cu.animate({opacity:[1,0]},{duration:350}).onfinish=()=>cu.style.display='none';return}
+ const WP=[['circle(150% at 50% 50%)','circle(0% at 50% 50%)'],['inset(0 0 0 0)','inset(0 0 0 100%)'],['inset(0 0 0 0)','inset(100% 0 0 0)']];
+ cu.style.display='block';cu.animate({clipPath:WP[sc++%3]},{duration:900,easing:'cubic-bezier(.7,0,.2,1)'}).onfinish=()=>cu.style.display='none';
+ fl.animate({opacity:[0,.5,0]},{duration:500,delay:250});snd('h')}
+function intro(){bg('holmes');setMode('rain');
+ scene(`<div class="c"><p class="sm">⌖ CASE FILE #1214 · TOP SECRET ⌖</p><h1 class="ttl">${[...'THE MISSING HEART'].map((c,i)=>`<span style="animation-delay:${i*80+500}ms">${c==' '?'&nbsp;&nbsp;':c}</span>`).join('')}</h1><div class="env" id="env"><div class="b"></div><div class="ltr"></div><div class="flap"></div><div class="seal">🔍</div></div><p class="hint">ketuk amplopnya… ada surat buat kamu</p></div>`);
+ $('#env').onclick=async()=>{$('#env').classList.add('open');snd('s');await wait(1700);letter()}}
+function shake(){app.classList.remove('sk');void app.offsetWidth;app.classList.add('sk')}
+function stampIt(t){const d=document.createElement('div');d.className='sb';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),1900);snd('s')}
+const _ask=ask;ask=async function(i){const s=st.sus;await _ask(i);if(s==3&&i==3&&!st.cd){st.cd=1;shake();stampIt('CONTRADICTION!')}};
+const _acc=accuse;accuse=async function(){if(st.sus==3&&st.twist){vg.classList.add('on');snd('h');await wait(300);snd('h');stampIt('GOTCHA!');await wait(1600);vg.classList.remove('on')}else{shake();stampIt('OBJECTION!')}return _acc()};
+addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.sc');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--tx',((e.clientY-r.top)/r.height-.5)*-14+'deg');c.style.setProperty('--ty',((e.clientX-r.left)/r.width-.5)*14+'deg')});
+const rn=document.createElement('canvas');rn.style.cssText='position:fixed;inset:0;z-index:3;pointer-events:none';document.body.append(rn);const rc=rn.getContext('2d');
+function rs2(){rn.width=innerWidth;rn.height=innerHeight}rs2();addEventListener('resize',rs2);
+(function lp(){rc.clearRect(0,0,rn.width,rn.height);
+ if(mode=='rain'){while(D.length<140)D.push({x:Math.random()*rn.width,y:Math.random()*rn.height,l:10+Math.random()*18,v:14+Math.random()*10});rc.strokeStyle='rgba(180,200,230,.28)';rc.beginPath();D.forEach(d=>{rc.moveTo(d.x,d.y);rc.lineTo(d.x-3,d.y+d.l);d.y+=d.v;if(d.y>rn.height){d.y=-20;d.x=Math.random()*rn.width}});rc.stroke()}
+ if(mode=='hearts'){if(D.length<45&&Math.random()<.2)D.push({x:Math.random()*rn.width,y:rn.height+30,s:14+Math.random()*26,v:.6+Math.random()*1.6,p:Math.random()*6});rc.textAlign='center';rc.globalAlpha=.8;D.forEach(d=>{d.y-=d.v;d.x+=Math.sin(d.y/40+d.p);rc.font=d.s+'px serif';rc.fillText('💗',d.x,d.y)});rc.globalAlpha=1;D=D.filter(d=>d.y>-40)}
+ requestAnimationFrame(lp)})();
+setInterval(()=>{if(mode=='rain'&&Math.random()<.6){fl.animate({opacity:[0,.7,.1,.5,0]},{duration:700});snd('t')}},9000);
+/* ===== v4 room ===== */
+const _bg=bg;bg=function(n,b){$('#bg').style.opacity='';_bg(n,b)};
+function cap(t){document.querySelector('.cap')?.remove();const d=document.createElement('div');d.className='cap';d.textContent=t;document.body.append(d);snd('c');setTimeout(()=>d.remove(),3700)}
+function letter(){bg('briefing');$('#bg').style.opacity=.75;
+ const P=[`Telah terjadi pencurian di Velvet Hollow Manor. Locket perak "The Heart of Lumière" lenyap dari brankas saat listrik padam tiga menit.`,`Empat orang ada di lokasi. Satu di antaranya berbohong. Dan hanya kamu detektif yang kami percaya.`,`Selidiki bukti, interogasi mereka, lalu tunjuk pelakunya. Hati-hati — si pelaku cukup berbahaya buat hatimu.`];
+ scene(`<div class="room" id="rm"><div class="pool"></div><div class="dsk"></div><div class="lamp" id="lamp"><i></i><b></b></div>
+ <div class="prop" style="left:9%;bottom:30%" data-t="Kopinya masih panas. Seseorang baru saja meninggalkan ruangan ini.">☕<span class="steam"></span></div>
+ <div class="prop" style="right:8%;bottom:36%" data-t="Jam berhenti di 21:40. Kebetulan? Detektif tidak percaya kebetulan.">🕰️</div>
+ <div class="prop" style="left:17%;bottom:12%" data-t="Kunci perak berukir 'V.H.' — pintu mana yang dibukanya?">🗝️</div>
+ <div class="prop" style="right:15%;bottom:10%" data-t="Kaca pembesar. Cocok buat mencari yang disembunyikan di depan mata.">🔍</div>
+ <div class="lt" id="lt"><div class="cv"><span>🔴</span><small>KONFIDENSIAL</small></div><div class="pp">
+  <div class="fd"><h2 style="color:#6b1a22">Kepada Yth. ${CFG.player},</h2><div class="typ"></div></div>
+  <div class="fd"><div class="typ"></div></div>
+  <div class="fd"><div class="typ"></div><div class="sign" id="sg"></div><div class="c"><button class="btn" id="go" style="display:none">🖋️ KETUK UNTUK TANDA TANGAN</button></div></div></div></div>
+ <p class="hint c" id="ht" style="position:absolute;bottom:3%;left:0;right:0;z-index:6">ketuk surat di meja 💌 · coba ketuk benda lain & lampunya 👀</p></div>`);
+ document.querySelectorAll('.prop').forEach(p=>p.onclick=()=>cap(p.dataset.t));
+ $('#lamp').onclick=()=>{const r=$('#rm');r.classList.toggle('off');snd('k');cap(r.classList.contains('off')?'Gelap… cuma senter yang menemani.':'Lampu kembali menyala.')};
+ let op=0;$('#lt').onclick=async()=>{if(op)return;op=1;$('#lt').classList.add('rd');$('#rm').classList.add('rdg');$('#ht').remove();snd('s');await wait(1000);
+  const F=document.querySelectorAll('.fd');for(let i=0;i<3;i++){F[i].classList.add('o');snd('c');await wait(650);await tw(F[i].querySelector('.typ'),P[i],20)}
+  $('#go').style.display='inline-block';$('#go').onclick=async()=>{$('#go').style.display='none';const g=$('#sg');for(const c of CFG.player){g.textContent+=c;snd('k');await wait(100)}await wait(700);brief()}}}
+addEventListener('deviceorientation',e=>{if(e.gamma!=null){const r=document.documentElement.style,c=(v,m)=>Math.max(-m,Math.min(m,v));r.setProperty('--ry',c(e.gamma/8,5)+'deg');r.setProperty('--rx',c((e.beta-45)/-12,4)+'deg')}});
+const _lt=letter;letter=function(){_lt();$('#lt').addEventListener('click',()=>{$('#bg').style.opacity=.3})};
+intro();
+</script></body></html>
